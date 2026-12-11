@@ -17,3 +17,8 @@ class DetectCommonRotationResponse(SchemaModel):
     """
     Axis of common rotation
     """
+    radius: float | None = None
+    """
+    Radius of common rotation, measured from the axis to the faces, when
+    available
+    """

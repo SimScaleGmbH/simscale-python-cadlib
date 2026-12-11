@@ -12,19 +12,20 @@ class TessellateParameters(SchemaModel):
     Parameters for tessellate query
     """
 
-    write_one_file_per_face: bool = Field(..., alias="writeOneFilePerFace")
+    write_one_file_per_face: bool = Field(False, alias="writeOneFilePerFace")
     """
-    If true, one STL file is written per face; if false, one per region
+    If true, one STL file is written per face; if false, one per region.
+    Defaults to false when omitted
     """
-    calculate_area: bool = Field(..., alias="calculateArea")
+    calculate_area: bool = Field(False, alias="calculateArea")
     """
     If true, computes the surface area of the tessellation and returns it as
-    `tess_surface_area` in the response
+    `tess_surface_area` in the response. Defaults to false when omitted
     """
     tessellation_type: TessellationType | None = Field(None, alias="tessellationType")
     """
     Supported only for Parasolid models. Defines the tessellation strategy.
-    Has no default: the query fails with `invalid-parameter` if it is not set
+    Defaults to `chordTol` when omitted
     """
     max_facet_width: float | None = Field(None, alias="maxFacetWidth")
     """

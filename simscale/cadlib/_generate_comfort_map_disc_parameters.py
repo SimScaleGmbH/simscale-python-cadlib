@@ -1,6 +1,5 @@
 # AUTO-GENERATED Python interface - DO NOT EDIT MANUALLY
 
-
 from ._result_encoding import ResultEncoding
 from ._schema_model import SchemaModel
 from ._vector2 import Vector2

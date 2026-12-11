@@ -16,7 +16,7 @@ You need CPython 3.12 or newer.
 pip install simscale-cadlib
 ```
 
-The package is `simscale-cadlib`; in code it is `cadlib`. The wheel is
+The package is `simscale-cadlib`; in code it is `simscale.cadlib`. The wheel is
 self-contained, its only dependency is `pydantic>=2`. It bundles the native
 library, so there is no install script: locally, in CI and in Docker,
 `pip install` is the whole setup, and the library always matches the package.
@@ -25,14 +25,18 @@ Pin the version as usual, e.g. `simscale-cadlib==<version>` in
 `requirements.txt`, or `poetry add simscale-cadlib@<version>`.
 
 ```python
-import cadlib
+from simscale import cadlib
 print(cadlib.__version__)
 ```
+
+`simscale` is a namespace package that SimScale's Python libraries share, each
+installed as its own distribution (`simscale-cadlib` installs `simscale.cadlib`).
+They install side by side without overwriting each other.
 
 ## Usage
 
 ```python
-from cadlib import Cad, VolumeParameters
+from simscale.cadlib import Cad, VolumeParameters
 
 # Load the CAD model from the CAD data map entry of the method's input parameters.
 cad = Cad.load(request.data_map.cad)
@@ -43,11 +47,15 @@ result = await cad.volume(VolumeParameters(entity_ids=["B1_TE5"]))
 
 - **Load once, reuse.** Each `Cad.load` rebuilds the model, which is expensive,
   so load once and run every query on the same `Cad`.
-- **Errors** are either a `cadlib.CadExpectedError`, a known domain error with an
-  `error_code`, or a `cadlib.CadUnexpectedError`. The codes are listed in
+- **Errors** are either a `simscale.cadlib.CadExpectedError`, a known domain
+  error with an `error_code`, or a `simscale.cadlib.CadUnexpectedError`. The codes are listed in
   [ERRORS.md](ERRORS.md).
 - **Parameters and results** are Pydantic models. Attributes are snake_case;
   `model_dump(by_alias=True)` gives the camelCase field names.
+- **Tests** can use `Cad.mock("testdata/cad")` in place of `Cad.load`: it answers
+  queries from JSON files in that directory, with no authentication or network.
+  `cad.recording(path)` writes those files from a loaded `Cad`'s real queries.
+  See [MOCKING.md](MOCKING.md).
 
 ## Docker
 

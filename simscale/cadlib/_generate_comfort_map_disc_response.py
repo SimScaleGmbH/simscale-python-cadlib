@@ -1,6 +1,5 @@
 # AUTO-GENERATED Python interface - DO NOT EDIT MANUALLY
 
-
 from ._box import Box
 from ._schema_model import SchemaModel
 
